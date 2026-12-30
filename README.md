@@ -101,12 +101,12 @@ Usually you will wrap observer creation based on your framework or environment. 
 Example without a framework:
 
 ```typescript
-const {observe} = new SyncObserver();
+const observer = new SyncObserver();
 
 // On changes, subscriptions are reset so that you can subscribe to different state.
 // Each time, you should observe the state you want to use until the next change.
 const render = () => {
-  const label = observe(fontSizeLabel);
+  const label = observer.observe(fontSizeLabel);
   document.querySelector('#font-size-label').textContent = label;
 };
 
@@ -114,8 +114,10 @@ const render = () => {
 observer.setOnChange(render);
 render(); // label: "14px"
 
-fontSize.set(16); // label: "16px"
-fontSize.set(18); // label: "18px"
+fontSize.set(16);
+fontSize.set(18);
+// Changes are batched and handled asynchronously, so render() runs once
+// after both sets, with label: "18px"
 ```
 
 ### Dynamic Subscriptions
