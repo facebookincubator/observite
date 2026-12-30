@@ -22,6 +22,8 @@ import {
     Observable,
     ObservableMap,
     ComponentObserver,
+    Selector,
+    SyncObserver,
 } from 'observite-js';
 import { useObserver } from 'observite-js/react';
 
@@ -87,10 +89,21 @@ function testExactScenario(): string {
     return s;
 }
 
+// The framework-free README example uses the public SyncObserver export.
+function testSyncObserver(): string {
+    const fontSize = new Observable<number>({ default: 14 });
+    const fontSizeLabel = new Selector<string>(({ observe }) => `${observe(fontSize)}px`);
+    const observer = new SyncObserver();
+    const render = () => observer.observe(fontSizeLabel);
+    observer.setOnChange(render);
+    return render();
+}
+
 // Export to prevent "unused" errors
 export {
     testBasicTypeCompatibility,
     testTypeIdentity,
     testObserveKey,
     testExactScenario,
+    testSyncObserver,
 };

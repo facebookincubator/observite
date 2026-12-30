@@ -143,7 +143,7 @@ export declare class AsyncObserver extends AbstractObserver {
 	observe: <TResolve, TProvide>(observable: AnyObservable<TResolve, TProvide>) => TResolve | TProvide;
 	observeKey: <TKey, TResolve, TProvide>(observable: AnyObservableMap<TKey, TResolve, TProvide>, key: TKey) => Maybe<TResolve | TProvide>;
 }
-declare class SyncObserver extends AbstractObserver {
+export declare class SyncObserver extends AbstractObserver {
 	static factory: () => SyncObserver;
 	observe: <TResolve, TProvide>(observable: AnyObservable<TResolve, TProvide>) => TResolve;
 	observeKey: <TKey, TResolve, TProvide>(observable: AnyObservableMap<TKey, TResolve, TProvide>, key: TKey) => Maybe<TResolve>;

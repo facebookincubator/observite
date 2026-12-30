@@ -9,5 +9,6 @@
       "observite-js/react": ["./observite-react.d.ts"]
     }
   },
-  "include": ["lib/**/*.d.ts", "src/__tests__/type-compatibility.test.ts"]
+  "include": ["lib/**/*.d.ts", "src/__tests__/type-compatibility.test.ts"],
+  "exclude": []
 }

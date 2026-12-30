@@ -98,26 +98,27 @@ return <FontSlider
 
 Usually you will wrap observer creation based on your framework or environment. For example, in React you might use `useObserver()`.
 
-Example without a framework:
+To try this without a framework, add `<span id="font-size-label"></span>` to your page and use `fontSize` and `fontSizeLabel` from above.
 
 ```typescript
 const observer = new SyncObserver();
 
-// On changes, subscriptions are reset so that you can subscribe to different state.
-// Each time, you should observe the state you want to use until the next change.
+// Each change resets the subscriptions, so observe the label on every render.
 const render = () => {
   const label = observer.observe(fontSizeLabel);
-  document.querySelector('#font-size-label').textContent = label;
+  const element = document.getElementById('font-size-label');
+  if (element) {
+    element.textContent = label;
+  }
 };
 
-// Set up onChange and subscribe for the first time
 observer.setOnChange(render);
-render(); // label: "14px"
+render(); // Subscribes and displays "14px".
 
 fontSize.set(16);
 fontSize.set(18);
-// Changes are batched and handled asynchronously, so render() runs once
-// after both sets, with label: "18px"
+// Observite batches both changes. The label stays at "14px" until
+// render() runs once more and displays "18px".
 ```
 
 ### Dynamic Subscriptions
